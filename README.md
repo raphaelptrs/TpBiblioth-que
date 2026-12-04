@@ -1,2 +1,2 @@
-# TpBiblioth-que
+# TpBibliotheque
 Tp1-C++
