@@ -1,4 +1,5 @@
 #include "Date.h"
+#include <iostream> 
 #include <string>
 
 Date::Date(int years,int month, int day):year_(years),month_(month),day_(day){
@@ -29,9 +30,10 @@ bool Date::isDate(int month, int day) {
 return true;
  }
 
-friend std::ostream& operator<<(std::ostream& os, const Date& date){
-    os<<date;
-    
+friend std::ostream& operator<<(std::ostream& os, const Date& d){
+    os<<d.getMonth;
+    return os;
+
 }
     
 

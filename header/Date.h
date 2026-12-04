@@ -14,6 +14,5 @@ private:
 5   int getDay() const;
 6   int getYears() const;
     friend std::ostream& operator<<(std::ostream& os, const Date& date);
-    
-
 10 };
+
