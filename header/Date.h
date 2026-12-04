@@ -15,4 +15,4 @@ private:
 6   int getYears() const;
     friend std::ostream& operator<<(std::ostream& os, const Date& date);
 10 };
-
+#endif
