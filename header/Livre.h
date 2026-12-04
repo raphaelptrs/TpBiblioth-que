@@ -11,6 +11,7 @@ private:
     std::string genre_;
     std::string datePublication_;
     int isbn_;
+    //liste des lecteurs
 
 public:
     Livre(const std::string& titre, const std::string& auteur,  const std::string& langue, const std::string& genre, const std::string& datePublication,int isbn);
