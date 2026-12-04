@@ -7,21 +7,21 @@
 
 class Book {
 private:
-    std::string titre_;
-    std::string auteur_;
-    std::string langue_;
+    std::string title_;
+    std::string author_;
+    std::string lang_;
     std::string genre_;
-    std::string datePublication_;
+    std::string datePub_;
     std::string isbn_;
     std::vector<std::string> borrowers_;  //liste des emprunteurs
 
 public:
-    Book(const std::string titre, const std::string auteur,  const std::string langue, const std::string genre, const Date datePublication, std::string isbn);
-    std::string getTitre() const;
-    std::string getAuteur() const;
-    std::string getLangue() const;
-    std::string getGenre() const;
-    Date getDatePublication() const; 
+    Book(const std::string& title, const std::string& author,  const std::string& lang, const std::string& gender, const Date& datePub,const std::string& isbn);
+    std::string getTitle() const;
+    std::string getAuthor() const;
+    std::string getLang() const;
+    std::string getGender() const;
+    Date getDatePub() const; 
     std::string getIsbn() const;
     std::vector<std::string> getBorrowers() const;
 

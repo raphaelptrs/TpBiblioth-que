@@ -31,7 +31,7 @@ return true;
  }
 
 friend std::ostream& operator<<(std::ostream& os, const Date& d){
-    os<<d.getMonth;
+    os<<d.getYears()<<d.getMonth()<<d.getDay();
     return os;
 
 }
