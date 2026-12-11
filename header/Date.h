@@ -1,18 +1,20 @@
 #ifndef EMPRUNT_H
 #define EMPRUNT_H
 #include <string>
+#include <ostream>
 
 class Date {
 private:
-7   int month_;
-8   int day_;
-    int years_;
-9   bool isDate(int month, int day);
-2 public:
-3   Date(int years,int month, int day);
-4   int getMonth() const;
-5   int getDay() const;
-6   int getYears() const;
-    friend std::ostream& operator<<(std::ostream& os, const Date& date);
-10 };
+   int month_;
+   int day_;
+    int year_;
+   bool isDate(int month, int day);
+ public:
+   Date(int year,int month, int day);
+   int getMonth() const;
+   int getDay() const;
+   int getYear() const;
+    
+  friend std::ostream& operator<<(std::ostream& os, const Date& date);
+ };
 #endif

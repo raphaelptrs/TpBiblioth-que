@@ -1,8 +1,9 @@
 #include "Date.h"
 #include <iostream> 
 #include <string>
+#include <ostream>
 
-Date::Date(int years,int month, int day):year_(years),month_(month),day_(day){
+Date::Date(int year,int month, int day):year_(year),month_(month),day_(day){
     if (!isDate(month, day)) {
         throw std::invalid_argument("Invalid date: "
             + std::to_string(month) + "/"
@@ -10,18 +11,15 @@ Date::Date(int years,int month, int day):year_(years),month_(month),day_(day){
         }
     }
 
-int Date::getYears(){
-    return this->years_
+int Date::getYear() const{
+    return this->year_;
 }
-
-int Date::getMonth(){
-    return this->month_
+int Date::getMonth() const{
+    return this->month_;
 }
-
-int Date::getDay(){
-    return this->day_
+int Date::getDay() const {
+    return this->day_;
 }
-
 bool Date::isDate(int month, int day) {
  if ((day < 1) || (day>31)) return false;
  if ((month <1) || (month>12)) return false;
@@ -29,10 +27,9 @@ bool Date::isDate(int month, int day) {
  if (((month == 4) || (month == 6) || (month == 9)|| (month == 11)) && (day > 30)) return false;
 return true;
  }
-
-friend std::ostream& operator<<(std::ostream& os, const Date& d){
-    os<<d.getYears()<<d.getMonth()<<d.getDay();
-    return os;
+std::ostream& operator<<(std::ostream& os, const Date& d){
+      os<<d.getYear()<<d.getMonth()<<d.getDay();
+        return os;
 
 }
     
