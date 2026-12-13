@@ -1,4 +1,4 @@
-#include "Date.h"
+#include "../header/Date.h"
 #include <iostream> 
 #include <string>
 #include <ostream>
@@ -8,6 +8,7 @@ Date::Date(int year,int month, int day):year_(year),month_(month),day_(day){
         throw std::invalid_argument("Invalid date: "
             + std::to_string(month) + "/"
             + std::to_string(day));
+     
         }
     }
 
@@ -28,7 +29,7 @@ bool Date::isDate(int month, int day) {
 return true;
  }
 std::ostream& operator<<(std::ostream& os, const Date& d){
-      os<<d.getYear()<<d.getMonth()<<d.getDay();
+      os<<d.getDay()<<"/" << d.getMonth() << "/" << d.getYear();
         return os;
 
 }

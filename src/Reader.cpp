@@ -1,6 +1,7 @@
-#include "Reader.h"
+#include "../header/Reader.h"
 #include <string>
 #include <vector>
+#include <iostream>
 
 Reader::Reader(const std::string& userId,const std::string& lastname,const std::string& name): userId_(userId),lastname_(lastname),name_(name) {}
 std::string Reader::getUserId() const{
@@ -12,6 +13,23 @@ std::string Reader::getLastName() const{
 std::string Reader::getName() const{
     return this->name_;
 }
-std::vector<std::string> Reader::getIsbn() const{
+const std::vector<std::string>& Reader::getBorrowIsbn() const{
     return this-> isbn_;
+}
+void Reader::addIsbn(const std::string& isbn) {
+    isbn_.push_back(isbn);
+}
+
+std::ostream& operator<<(std::ostream& os, const Reader& r) {
+    os << "Lecteur : " << r.getName() << " " << r.getLastName() << " id : " << r.getUserId() << ")" << std::endl;
+    os << "ISBN empruntes :";
+    if (r.getBorrowIsbn().empty()) {
+        os << " aucun";
+    }
+    else {
+        for (const std::string& isbn : r.getBorrowIsbn()) {
+            os << "\n  - " << isbn;
+        }
+    }
+    return os;
 }

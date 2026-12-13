@@ -1,5 +1,5 @@
-#include "Date.h"
-#include "Author.h"
+#include "../header/Date.h"
+#include "../header/Author.h"
 #include <string>
 
 Author::Author(int id, const std::string& lastname, const std::string& name, const Date& birth):id_(id),lastname_(lastname),name_(name),birth_(birth){}

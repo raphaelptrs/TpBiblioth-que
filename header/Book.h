@@ -23,9 +23,9 @@ public:
     std::string getLang() const;
     std::string getGender() const;
     Date getDatePub() const; 
-    std::string getIsbn() const;
-    std::vector<std::string> getBorrowers() const;
-
-
+    const std::string& getIsbn() const;
+    void addBorrower(const std::string& readerId);
+    const std::vector<std::string>& getBorrowers() const;
+    friend std::ostream& operator<<(std::ostream& os, const Book& b);
 };
 #endif 

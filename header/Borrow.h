@@ -9,13 +9,13 @@
 class Borrow{
     private:
     Date dateB_;
-    const Book& book_;
-    const Reader& reader_;
+    Book& book_;
+    Reader& reader_;
     public:
-    Borrow(const Date& dateb,const Book& book,const Reader& reader);
+    Borrow(const Date& dateb,Book& book,Reader& reader);
     Date getDateB() const;
     Book getBook() const;
-    Reader getReader() const;
+    const Reader& getReader() const;
 
 };
 #endif

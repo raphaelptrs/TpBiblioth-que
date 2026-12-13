@@ -15,7 +15,10 @@ public:
     std::string getUserId() const;
     std::string getLastName() const;
     std::string getName() const;
-    std::vector<std::string> getIsbn() const;
+    void addIsbn(const std::string& isbn);
+    const std::vector<std::string>& getBorrowIsbn() const;
+
+    friend std::ostream& operator<<(std::ostream& os, const Reader& r);
 };
 
 #endif 

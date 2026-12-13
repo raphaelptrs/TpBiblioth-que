@@ -1,5 +1,7 @@
-#include "Book.h"
-#include "Date.h" 
+#include "../header/Book.h"
+#include "../header/Date.h"
+#include "../header/Reader.h"
+
 #include <string>
 
 Book::Book(const std::string& title, const Author& author,  const std::string& lang, const std::string& gender, const Date& datePub,const std::string& isbn): title_(title), author_(author), lang_(lang), gender_(gender), datePub_(datePub), isbn_(isbn) {}
@@ -18,9 +20,26 @@ std::string Book::getGender() const {
  Date Book::getDatePub() const{
     return this->datePub_;
 }
-std::string Book::getIsbn() const{
-    return this->isbn_;
+const std::string& Book::getIsbn() const{
+    return isbn_;
 }
-std::vector<std::string> Book::getBorrowers() const{
+void Book::addBorrower(const std::string& readerId) {
+    borrowers_.push_back(readerId);
+}
+
+const std::vector<std::string>& Book::getBorrowers() const {
     return this->borrowers_;
+}
+std::ostream& operator<<(std::ostream& os, const Book& b) {
+	os << b.getTitle() << " de " << b.getAuthor().getName() << ", langue:" << b.getLang() << ", genre: " << b.getGender() << ", ISBN: " << b.getIsbn() << " sorti le: " << b.getDatePub() << std::endl;
+    os << "Ce livre a ete emprunte par:";
+    if (b.getBorrowers().empty()) {
+        os << " aucun";
+    }
+    else {
+        for (const std::string& id : b.getBorrowers()) {
+            os << "\n  - " << id;
+        }
+    }
+    return os;
 }
