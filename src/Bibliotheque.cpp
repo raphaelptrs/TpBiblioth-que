@@ -28,6 +28,14 @@ void Library::addReader(const Reader& reader) {
 const std::deque<Reader>& Library::getReaders() const {
     return readers_;
 }
+//a revoir 
+void Library::isBorrowed(const Book& book) const {
+    for( const Borrow&  borrow : borrows_ ) {
+        if (borrow.getBook().getIsbn() == book.getIsbn()) {
+			std::cout << "Ce livre est déjà, emprunté par:" << borrow.getBook().getBorrowers() << " le: " << borrow.getDateB() << std::endl;
+        }
+
+}
 
 std::ostream& operator<<(std::ostream& os, const Library& lib) {
     os << "Bibliotheque:";
@@ -35,14 +43,9 @@ std::ostream& operator<<(std::ostream& os, const Library& lib) {
     for (const Book& book : lib.getBook()) {
         os << "\n - " << book;
     }
-
-   
-
 	os << "\nLecteurs :";
     for (const Reader& reader : lib.getReaders()) {
         os << "\n -" << reader;
     }
     return os;
 }   
-
-

@@ -21,5 +21,8 @@ public:
 	const std::deque<Reader>& getReaders() const;
 	void addReader(const Reader& reader);
 
+	void isBorrowed(const Book& book) const;
+
+
 	friend std::ostream& operator<<(std::ostream& os, const Library& lib);
 };
