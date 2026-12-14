@@ -16,6 +16,6 @@ class Borrow{
     Date getDateB() const;
     Book getBook() const;
     const Reader& getReader() const;
-
+    friend std::ostream& operator<<(std::ostream& os, const Borrow& w);
 };
 #endif

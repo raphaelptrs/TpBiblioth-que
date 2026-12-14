@@ -17,11 +17,16 @@ const std::vector<std::string>& Reader::getBorrowIsbn() const{
     return this-> isbn_;
 }
 void Reader::addIsbn(const std::string& isbn) {
-    isbn_.push_back(isbn);
+	for (const std::string& existIsbn : isbn_) {
+        if (existIsbn == isbn) {
+            return ;
+        }
+    }
+    isbn_.emplace_back(isbn);
 }
 
 std::ostream& operator<<(std::ostream& os, const Reader& r) {
-    os << "Lecteur : " << r.getName() << " " << r.getLastName() << " id : " << r.getUserId() << ")" << std::endl;
+    os << "Lecteur : " << r.getName() << " " << r.getLastName() << ", id : " << r.getUserId()  << std::endl;
     os << "ISBN empruntes :";
     if (r.getBorrowIsbn().empty()) {
         os << " aucun";
