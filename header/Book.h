@@ -15,9 +15,11 @@ private:
     Date datePub_;
     std::string isbn_;
     std::vector<std::string> borrowers_;  //liste des emprunteurs
+	bool isBorrowed_ = false;
+
 
 public:
-    Book(const std::string& title, const Author& author,  const std::string& lang, const std::string& gender, const Date& datePub,const std::string& isbn);
+    Book(const std::string& title, const Author& author,  const std::string& lang, const std::string& gender, const Date& datePub,const std::string& isbn, bool isBorrowed = false);
     std::string getTitle() const;
     Author getAuthor() const;
     std::string getLang() const;

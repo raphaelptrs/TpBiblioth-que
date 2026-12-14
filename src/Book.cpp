@@ -5,8 +5,8 @@
 
 #include <string>
 
-Book::Book(const std::string& title, const Author& author,  const std::string& lang, const std::string& gender, const Date& datePub,const std::string& isbn)
-    : title_(title), author_(author), lang_(lang), gender_(gender), datePub_(datePub), isbn_(isbn) {}
+Book::Book(const std::string& title, const Author& author,  const std::string& lang, const std::string& gender, const Date& datePub,const std::string& isbn, bool isBorrowed)
+    : title_(title), author_(author), lang_(lang), gender_(gender), datePub_(datePub), isbn_(isbn), isBorrowed_(isBorrowed) {}
 
 std::string Book::getTitle() const{
     return this->title_;
