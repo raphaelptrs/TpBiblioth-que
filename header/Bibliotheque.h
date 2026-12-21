@@ -10,6 +10,7 @@ private:
 	std::deque<Book> books_;
 	std::deque<Borrow> borrows_;
 	std::deque<Reader> readers_	;
+	
 public:
 	Library();
 	const std::deque<Book>& getBook() const;
@@ -21,7 +22,10 @@ public:
 	const std::deque<Reader>& getReaders() const;
 	void addReader(const Reader& reader);
 
-	void isBorrowed(const Book& book) const;
+	
+	void printBorrowers(const Book& book) const;  
+	bool borrowBook(Reader& reader, Book& book, const Date& date);
+	bool returnBook(Reader& reader, Book& book, const Date& date);
 
 
 	friend std::ostream& operator<<(std::ostream& os, const Library& lib);

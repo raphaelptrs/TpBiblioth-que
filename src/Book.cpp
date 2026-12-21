@@ -33,6 +33,15 @@ void Book::addBorrower(const std::string& readerLastName, const std::string& rea
 const std::vector<std::string>& Book::getBorrowers() const {
     return this->borrowers_;
 }
+
+bool Book::isBorrowed() const { 
+    return isBorrowed_;
+}
+void Book::setBorrowed(bool value) { isBorrowed_ = value; }
+
+
+
+
 std::ostream& operator<<(std::ostream& os, const Book& b) {
     os << b.getTitle() << " de " << b.getAuthor().getName() << ", langue:" << b.getLang() << ", genre: " << b.getGender() << ", ISBN: " << b.getIsbn() << " sorti le: " << b.getDatePub() << std::endl;
     os << "Emprunte par:";

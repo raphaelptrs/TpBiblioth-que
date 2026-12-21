@@ -29,5 +29,8 @@ public:
     void addBorrower(const std::string& readerLastName, const std::string& readerName);
     const std::vector<std::string>& getBorrowers() const;
     friend std::ostream& operator<<(std::ostream& os, const Book& b);
+
+    bool isBorrowed() const;
+    void setBorrowed(bool value);
 };
 #endif 

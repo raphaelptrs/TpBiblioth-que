@@ -16,10 +16,9 @@ int main() {
     Book b2("20 Mille Lieues sous les Mers", Verne, "Anglais", "science-fiction", d1, "02546823");
     Reader r1("rpeters", "PETERS", "Raphael");
     Reader r2("kmustun", "MUSTUN", "Keziah");
-    Borrow w1(d2, b1, r1);
+    Borrow w1(d2, b2, r1);
     Borrow w2(d1, b2, r2);
     Library lib;
-	
 	
     lib.addBook(b1);
     lib.addBook(b2);
@@ -29,8 +28,13 @@ int main() {
     lib.addBorrow(d1, b2, r2);
 	lib.addReader(r1);
 	lib.addReader(r2);  
-    lib.isBorrowed(b1);
+    lib.printBorrowers(b1);
+    lib.borrowBook(r1, b1, d1 );   
+	lib.returnBook(r1, b1, d2); 
+    lib.borrowBook(r2, b1, d2);
+    lib.returnBook(r1, b1, d2);
 
+  
     std::cout << lib<< std::endl;
     // std::cout << w1 << std::endl;
     //std::cout << r1 << std::endl;

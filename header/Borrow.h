@@ -9,8 +9,8 @@
 class Borrow{
     private:
     Date dateB_;
-    Book& book_;
-    Reader& reader_;
+    Book book_;
+    Reader reader_;
     public:
     Borrow(const Date& dateb,Book& book,Reader& reader);
     Date getDateB() const;

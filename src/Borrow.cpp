@@ -18,8 +18,8 @@ const Reader& Borrow::getReader() const{
     return this->reader_;
 }
 
+
 std::ostream& operator<<(std::ostream& os, const Borrow& w) {
     os << "Emprunt du livre: " << w.getBook().getTitle() << " par le lecteur: " << w.getReader().getName() << " " << w.getReader().getLastName() << ", le: " << w.getDateB() << std::endl;
     return os;
 }
-   
