@@ -28,5 +28,6 @@ public:
 	bool returnBook(Reader& reader, Book& book, const Date& date);
 
 
+	bool operator == (const Book& other) const;
 	friend std::ostream& operator<<(std::ostream& os, const Library& lib);
 };

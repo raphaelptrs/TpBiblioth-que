@@ -28,9 +28,10 @@ public:
     const std::string& getIsbn() const;
     void addBorrower(const std::string& readerLastName, const std::string& readerName);
     const std::vector<std::string>& getBorrowers() const;
-    friend std::ostream& operator<<(std::ostream& os, const Book& b);
-
     bool isBorrowed() const;
     void setBorrowed(bool value);
+    
+    friend std::ostream& operator<<(std::ostream& os, const Book& b);
+    bool operator == (const Book& other) const;
 };
 #endif 

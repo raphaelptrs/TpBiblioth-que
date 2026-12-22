@@ -40,19 +40,19 @@ bool Book::isBorrowed() const {
 void Book::setBorrowed(bool value) { isBorrowed_ = value; }
 
 
+bool Book::operator == (const Book& other) const {
+    if (isbn_ == other.isbn_) {
+        return true;
+    }
+    if ((isbn_ == other.isbn_) &&
+        (title_ == other.title_)) {
+        return true;
+    }
 
+    return false;
+}
 
 std::ostream& operator<<(std::ostream& os, const Book& b) {
     os << b.getTitle() << " de " << b.getAuthor().getName() << ", langue:" << b.getLang() << ", genre: " << b.getGender() << ", ISBN: " << b.getIsbn() << " sorti le: " << b.getDatePub() << std::endl;
-    os << "Emprunte par:";
-    if (b.getBorrowers().empty()) {
-        os << " aucun";
-    }
-    else {
-        for (const std::string& id : b.getBorrowers()) {
-            os << "\n  - " << id << std::endl;
-        }
-
         return os;
     }
-}

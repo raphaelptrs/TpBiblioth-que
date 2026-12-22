@@ -16,6 +16,7 @@ public:
     std::string getLastName() const;
     std::string getName() const;
     void addIsbn(const std::string& isbn);
+    
     const std::vector<std::string>& getBorrowIsbn() const;
 
     friend std::ostream& operator<<(std::ostream& os, const Reader& r);

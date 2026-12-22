@@ -18,10 +18,12 @@ const std::deque<Book>& Library::getBook() const {
 
 // AJOUT D'UN EMPRUNT
 void Library::addBorrow(const Date& date, Book& book, Reader& reader) {
+    reader.addIsbn(book.getIsbn());
     borrows_.emplace_back(date, book, reader);
 }
 
 const std::deque<Borrow>& Library::getBorrows() const {
+     
     return borrows_;
 }
 
@@ -54,6 +56,7 @@ bool Library::borrowBook(Reader& reader, Book& book, const Date& date)
     }
     
     book.setBorrowed(true);
+    reader.addIsbn(book.getIsbn());
     std::cout << book.getTitle() << " a ete emprunte par " << reader.getName() << " " << reader.getLastName() << " le " << date << "." << std::endl;
     borrows_.push_back(Borrow(date, book, reader));
     return true;
@@ -67,6 +70,7 @@ bool Library::returnBook(Reader& reader, Book& book, const Date& date)
             && it->getReader().getUserId() == reader.getUserId()) {
             borrows_.erase(it);
             book.setBorrowed(false);
+            
             return true;
         }
     }
@@ -78,13 +82,34 @@ bool Library::returnBook(Reader& reader, Book& book, const Date& date)
 //AFFICHAGE 
 std::ostream& operator<<(std::ostream& os, const Library& lib) {
     os << "Bibliotheque:";
-	os << "\nLivres :";
-    for (const Book& book : lib.getBook()) {
+    os << "\nLivres :";
+    for (const Book& book : lib.books_) {
         os << "\n - " << book;
+        os << "\n   Emprunte par :";
+        bool found = false;
+        for (const Borrow& b : lib.borrows_) {
+            if (b.getBook().getIsbn() == book.getIsbn()) {
+                os << " " << b.getReader().getName() << " "
+                    << b.getReader().getLastName()
+                    << " (le " << b.getDateB() << ")";
+                found = true;
+            }
+        }
+        if (!found) os << " aucun";
     }
 	os << "\nLecteurs :";
     for (const Reader& reader : lib.getReaders()) {
         os << "\n -" << reader;
     }
+
+    
+ 
     return os;
 }   
+
+
+
+
+
+
+

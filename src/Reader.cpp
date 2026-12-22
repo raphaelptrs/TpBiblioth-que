@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <iostream>
+#include <algorithm>
 
 Reader::Reader(const std::string& userId,const std::string& lastname,const std::string& name): userId_(userId),lastname_(lastname),name_(name) {}
 std::string Reader::getUserId() const{
@@ -16,6 +17,7 @@ std::string Reader::getName() const{
 const std::vector<std::string>& Reader::getBorrowIsbn() const{
     return this-> isbn_;
 }
+
 void Reader::addIsbn(const std::string& isbn) {
 	for (const std::string& existIsbn : isbn_) {
         if (existIsbn == isbn) {
